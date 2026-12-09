@@ -7,9 +7,9 @@ Establish which OpenMAIC checkout will be used for setup and runtime actions.
 ## Procedure
 
 1. Check whether OpenMAIC already exists locally.
-2. If a checkout exists, show the path and ask whether to reuse it.
-3. If no checkout exists, propose cloning the repo and ask for confirmation.
-4. After clone, confirm dependency installation separately.
+2. Reuse the checkout selected by the user or the current OpenMAIC workspace; report its path. Ask only if multiple candidates make the choice ambiguous.
+3. If no checkout exists and setup was requested, clone into the agreed workspace.
+4. Install dependencies as part of authorized local setup.
 
 ## Recommended Path
 
@@ -31,8 +31,6 @@ Install dependencies:
 pnpm install
 ```
 
-## Confirmation Requirements
+## Existing Work
 
-- Ask before `git clone`.
-- Ask before `pnpm install`.
-- If the repo is dirty, tell the user and ask whether to continue with that checkout.
+Inspect the working tree before editing. Preserve unrelated changes; ask before overwriting files or switching branches in a way that would discard them. A dirty checkout alone does not require stopping.

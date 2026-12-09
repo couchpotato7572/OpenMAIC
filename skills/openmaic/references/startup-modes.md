@@ -66,7 +66,6 @@ curl -fsS http://localhost:3000/api/health
 
 If the skill config provides a custom `url`, use that instead.
 
-## Confirmation Requirements
+## Choosing A Mode
 
-- Ask the user to choose one startup mode.
-- Ask again before running the selected command.
+Use a mode the user has already selected. Otherwise ask which mode they want, then start it as part of the authorized setup without asking again.

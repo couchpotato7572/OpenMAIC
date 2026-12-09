@@ -4,15 +4,12 @@ The OpenMAIC Live Demo (open.maic.chat) is the cloud edition — the version off
 
 ## Access Code Setup
 
-1. Read `accessCode` from skill config (`~/.openclaw/openclaw.json` → `skills.entries.openmaic.config.accessCode`).
-2. If found, use it directly. Do not ask the user to paste the code into chat.
-3. If not found, tell the user how to get an access code and where to put it:
-   - Get your access code: sign in at https://open.maic.chat, click your account in the top-right corner, open "访问码设置" (access code settings), and generate a code (starts with `sk-`).
-   - Add it to the config file: edit `~/.openclaw/openclaw.json` and set `skills.entries.openmaic.config.accessCode` to your access code.
-   Wait for the user to confirm before continuing. Do not ask them to paste the code in chat.
+1. Resolve `accessCode` using [agent-hosts.md](agent-hosts.md): in Codex use `OPENMAIC_ACCESS_CODE`; in OpenClaw the existing skill config is also supported.
+2. If found, use it without displaying it. Do not ask the user to paste it into chat.
+3. If absent, direct the user to sign in at https://open.maic.chat, open their account's "访问码设置" (access code settings), and generate a code. Have them provide it through a host secret-input tool when available, or set it in their local environment before launching the agent (see [agent-hosts.md](agent-hosts.md)). Wait until it is available before authenticated requests.
 4. Verify connectivity: `GET https://open.maic.chat/api/health` with `Authorization: Bearer <access-code>`
    - On success: confirm connection and proceed to generation.
-   - On failure (401): access code is invalid, ask the user to check or regenerate at open.maic.chat and update the config file.
+   - On failure (401): access code is invalid, ask the user to check or regenerate at open.maic.chat and update the host's secret input, environment, or OpenClaw config as appropriate.
    - On failure (network): suggest checking network or trying local mode.
 
 ## Generating a Classroom

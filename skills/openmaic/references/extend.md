@@ -2,7 +2,7 @@
 
 ## Charter
 
-Secondary development is a confirmation-heavy, **read-before-modify** guidance flow — not a generation flow. Help the user understand the existing code first, then make targeted changes. Default to **not** editing source under `packages/@openmaic/*`; consume those packages as-is. (Modifying the SDK itself is a different, heavier path — see the last section of [extend-sdk.md](extend-sdk.md).)
+Secondary development is a **read-before-modify** workflow. Follow the user's development request rather than starting classroom generation. Read the existing code, then make targeted changes. Default to **not** editing source under `packages/@openmaic/*`; consume those packages as-is. (Modifying the SDK itself is a different, heavier path — see the last section of [extend-sdk.md](extend-sdk.md).)
 
 This reference takes priority over the `accessCode` auto-shortcut in Phase 0: if the user's intent is to extend / build on / customize OpenMAIC or consume the `@openmaic/*` SDK, enter this flow **even when a stored `accessCode` exists**. A returning Live Demo user who now wants to do 二开 should be routed here, not silently sent back to Live Demo.
 
@@ -34,7 +34,7 @@ This reference takes priority over the `accessCode` auto-shortcut in Phase 0: if
 
 ## Route To The Right Sub-Reference
 
-Ask the user which of these they want. When unsure, offer 2–3 examples (below) and let them self-identify before loading anything.
+Infer the branch from the requested change. Ask only when it is unclear whether the user wants to modify OpenMAIC or build a separate app; offer 2–3 examples (below).
 
 - **Customize the OpenMAIC product itself** (change a feature / UI / swap in your own provider, storage, or theme / add a page or API route / embed the renderer or editor inside the product) → Load [extend-cookbook.md](extend-cookbook.md).
 - **Use the `@openmaic/*` SDK to build a new, standalone app** (outside this repo — `npm install @openmaic/renderer` into your own project, not a monorepo workspace) → Load [extend-sdk.md](extend-sdk.md).

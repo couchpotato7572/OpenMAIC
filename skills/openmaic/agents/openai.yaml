@@ -1,0 +1,4 @@
+interface:
+  display_name: "OpenMAIC"
+  short_description: "Set up OpenMAIC and create interactive classrooms"
+  default_prompt: "Use $openmaic to help me set up, generate with, or extend OpenMAIC."

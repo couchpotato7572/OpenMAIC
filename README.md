@@ -830,7 +830,7 @@ Just tell your agent assistant what you want to learn — it handles everything 
 - **Track progress** — Poll the async generation job and send you the link when ready
 - **Secondary development** — Guide you through building on top of OpenMAIC: create your own app with the `@openmaic/*` SDK (see the extend docs inside the skill)
 
-Every step asks for your confirmation first. No black-box automation.
+The skill explains each phase and follows your existing authorization, asking when a choice or additional permission is needed.
 
 <table><tr><td>
 
@@ -840,7 +840,9 @@ Every step asks for your confirmation first. No black-box automation.
 clawhub install openmaic
 ```
 
-Or, in other agent workbenches such as Codex, DeepSeek, or WorkBuddy, import the `skills/openmaic/` folder from the repo (or its zipped archive) into the workbench to use it:
+**Codex** — Copy the complete `skills/openmaic/` folder to `~/.agents/skills/openmaic/` (personal) or `<repo>/.agents/skills/openmaic/` (repository), then invoke `$openmaic`. See [Codex installation and configuration](skills/openmaic/references/agent-hosts.md) for Bash and PowerShell commands. OpenClaw is not required.
+
+In DeepSeek, WorkBuddy, or other compatible workbenches, import the complete `skills/openmaic/` folder using the host's skill installation flow.
 
 </td></tr></table>
 
@@ -849,12 +851,14 @@ Or, in other agent workbenches such as Codex, DeepSeek, or WorkBuddy, import the
 
 | Phase | What the skill does |
 |------|-------------|
-| **Clone** | Detect an existing checkout or ask before cloning/installing |
+| **Clone** | Reuse the selected checkout or clone/install as part of requested setup |
 | **Startup** | Choose between `pnpm dev`, `pnpm build && pnpm start`, or Docker |
 | **Provider Keys** | Recommend a provider path; you edit `.env.local` yourself |
 | **Generation** | Submit an async generation job and poll until it completes |
 
-Optional config in `~/.openclaw/openclaw.json`:
+For Codex, optional defaults are `OPENMAIC_REPO_DIR` (checkout), `OPENMAIC_URL` (self-hosted URL), and `OPENMAIC_ACCESS_CODE` (hosted Live Demo credential). Supply credentials privately through the host's secret input or the agent process environment; do not paste them into chat. These are skill defaults, not OpenMAIC provider settings. See [agent hosts](skills/openmaic/references/agent-hosts.md).
+
+For OpenClaw, optional config remains in `~/.openclaw/openclaw.json`:
 
 ```jsonc
 {
@@ -1008,9 +1012,10 @@ OpenMAIC/
 │
 ├── render-service/             # MP4 video export render service (Chromium + FFmpeg, standalone container)
 │
-├── skills/                     # OpenClaw / ClawHub skills
+├── skills/                     # Agent skills (Codex / OpenClaw / ClawHub)
 │   └── openmaic/               #   Guided OpenMAIC setup & generation SOP
-│       ├── SKILL.md            #   Thin router with confirmation rules
+│       ├── SKILL.md            #   Workflow router and authorization boundaries
+│       ├── agents/openai.yaml  #   Codex skill metadata
 │       └── references/         #   On-demand SOP sections (generation, deployment, extending, …)
 │
 ├── configs/                    # Shared constants (shapes, fonts, hotkeys, themes …)

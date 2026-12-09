@@ -2,7 +2,7 @@
 
 ## Critical Boundary
 
-OpenMAIC generation does not automatically reuse the OpenClaw agent's current model or API key.
+OpenMAIC generation does not automatically reuse the host agent's current model, Codex sign-in, or API key.
 
 OpenMAIC resolves every model and key on the server, from its own model configuration:
 
