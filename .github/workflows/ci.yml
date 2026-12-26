@@ -433,15 +433,21 @@ jobs:
           echo "::error::Playwright Chromium download failed after 3 attempts."
           exit 1
 
+      # These Chromium and Hyperframes checks use the same inputs on every
+      # shard. Run them once on shard 1, keeping materialization and lint
+      # together. Each shard still builds and runs its own Playwright suite.
+
       # Measures the emitted cover cards in Chromium. Lives with the unit tests
       # (it needs the compiler), but only this job has a browser, so it runs
       # here with the flag that turns a missing one into a failure.
       - name: Cover-card layout guardrail
+        if: matrix.shard == 1
         run: pnpm exec vitest run tests/video-export/cover-card-layout.browser.test.ts
         env:
           COVER_LAYOUT_BROWSER: '1'
 
       - name: Interactive static HTML Chromium smoke
+        if: matrix.shard == 1
         run: >-
           pnpm exec vitest run
           tests/video-export/interactive-static-html.browser.test.ts
@@ -452,12 +458,14 @@ jobs:
       # The display-state rules in the interactive page prompts, checked in
       # Chromium against the prompt's own examples.
       - name: Interactive display-state Chromium checks
+        if: matrix.shard == 1
         run: pnpm exec vitest run tests/generation/interactive-display-state.browser.test.ts
         env:
           INTERACTIVE_DISPLAY_BROWSER: '1'
 
       # runner.* is only valid in step contexts (not job-level env).
       - name: Materialize Hyperframes lint samples
+        if: matrix.shard == 1
         run: pnpm exec vitest run tests/video-export/e2e-materialize.test.ts
         env:
           HF_E2E_DIR: ${{ runner.temp }}/openmaic-hyperframes-samples
@@ -465,6 +473,7 @@ jobs:
       # Hyperframes can report warning-only lint with exit status zero, so
       # require its plain clean summary as well as a successful process.
       - name: Lint Hyperframes samples
+        if: matrix.shard == 1
         shell: bash
         env:
           HF_E2E_DIR: ${{ runner.temp }}/openmaic-hyperframes-samples

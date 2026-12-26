@@ -12,6 +12,7 @@ interface WorkflowStep {
 }
 
 interface WorkflowJob {
+  strategy: { matrix: { shard: number[] } };
   if?: string | boolean;
   'continue-on-error'?: boolean | string;
   env?: Record<string, string>;
@@ -92,7 +93,7 @@ const HF_E2E_DIR = '${{ runner.temp }}/openmaic-hyperframes-samples';
 function assertHyperframesLintContract(workflow: Workflow): void {
   const lint = step(workflow, 'e2e', 'Lint Hyperframes samples');
 
-  expect(lint.if).toBeUndefined();
+  expect(lint.if).toBe('matrix.shard == 1');
   expect(lint['continue-on-error']).toBeUndefined();
   // `runner.*` is only valid in step contexts, not job-level env.
   expect(lint.env).toMatchObject({ HF_E2E_DIR });
@@ -103,10 +104,11 @@ function assertHyperframesGateContract(workflow: Workflow): void {
   const job = workflow.jobs.e2e;
   const materialize = step(workflow, 'e2e', 'Materialize Hyperframes lint samples');
 
+  expect(job.strategy.matrix).toEqual({ shard: [1, 2, 3] });
   expect(job.if).toBeUndefined();
   expect(job['continue-on-error']).toBeUndefined();
   expect(job.env?.HF_E2E_DIR).toBeUndefined();
-  expect(materialize.if).toBeUndefined();
+  expect(materialize.if).toBe('matrix.shard == 1');
   expect(materialize['continue-on-error']).toBeUndefined();
   expect(materialize.env).toMatchObject({ HF_E2E_DIR });
   expect(materialize.run).toBe('pnpm exec vitest run tests/video-export/e2e-materialize.test.ts');
@@ -177,7 +179,7 @@ describe('CI video-export workflow contract', () => {
       'pnpm exec vitest run tests/video-export/cover-card-layout.browser.test.ts',
     );
     expect(guard.env).toEqual({ COVER_LAYOUT_BROWSER: '1' });
-    expect(guard.if).toBeUndefined();
+    expect(guard.if).toBe('matrix.shard == 1');
     expect(guard['continue-on-error']).toBeUndefined();
   });
 
@@ -188,7 +190,18 @@ describe('CI video-export workflow contract', () => {
       'pnpm exec vitest run tests/video-export/interactive-static-html.browser.test.ts tests/video-export/interactive-self-hosted.browser.test.ts',
     );
     expect(guard.env).toEqual({ INTERACTIVE_STATIC_BROWSER: '1' });
-    expect(guard.if).toBeUndefined();
+    expect(guard.if).toBe('matrix.shard == 1');
+    expect(guard['continue-on-error']).toBeUndefined();
+  });
+
+  it('keeps the interactive display-state Chromium checks required', () => {
+    const guard = step(parseWorkflow(), 'e2e', 'Interactive display-state Chromium checks');
+
+    expect(guard.run).toBe(
+      'pnpm exec vitest run tests/generation/interactive-display-state.browser.test.ts',
+    );
+    expect(guard.env).toEqual({ INTERACTIVE_DISPLAY_BROWSER: '1' });
+    expect(guard.if).toBe('matrix.shard == 1');
     expect(guard['continue-on-error']).toBeUndefined();
   });
 
@@ -197,6 +210,12 @@ describe('CI video-export workflow contract', () => {
   });
 
   it.each([
+    [
+      'missing shared-check shard',
+      (workflow: Workflow) => {
+        workflow.jobs.e2e.strategy.matrix.shard = [2, 3];
+      },
+    ],
     [
       'materialize step skip',
       (workflow: Workflow) => {
