@@ -35,6 +35,9 @@ const nextConfig: NextConfig = {
   },
   typescript: {
     tsconfigPath: process.env.NODE_ENV === 'production' ? 'tsconfig.build.json' : 'tsconfig.json',
+    // CI type-checks one e2e shard's build and sets this on the others, which
+    // build the same commit. Leave it unset everywhere else.
+    ignoreBuildErrors: process.env.CI_SKIP_BUILD_TYPECHECK === '1',
   },
   transpilePackages: ['mathml2omml', 'pptxgenjs', '@openmaic/importer'],
   // These agent packages do a runtime `import(specifier)` with a computed
