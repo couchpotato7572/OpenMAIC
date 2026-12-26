@@ -498,11 +498,15 @@ jobs:
       # Dedicated so a cold `next build` is not charged against Playwright's
       # webServer readiness budget (120s). NEXT_PUBLIC_MAIC_EDITOR_ENABLED is a
       # build-time flag and must be set here, not only on `pnpm start`.
+      # Shard 1 type-checks the build, including Next's generated route types.
+      # The check needs more than Node's default heap on an 8 GB runner.
       - name: Build
         run: pnpm build
         env:
           NEXT_PUBLIC_MAIC_EDITOR_ENABLED: 'true'
           NEXT_PUBLIC_COURSEWARE_REFERENCE_ENABLED: 'true'
+          NODE_OPTIONS: --max-old-space-size=4096
+          CI_SKIP_BUILD_TYPECHECK: ${{ matrix.shard != 1 && '1' || '0' }}
 
       # playwright.config.ts maps E2E_SHARD to its files; the shards are
       # grouped by duration, not by test count.
