@@ -1,4 +1,5 @@
 name: Flaky CI Report
+run-name: "Flaky CI Report · ${{ github.event_name }} · ${{ github.ref_name }}"
 
 # Once a week, list workflow attempts from the last 7 days that failed and then
 # passed on the same commit (a re-run, or a later run of the same workflow),
@@ -9,8 +10,7 @@ name: Flaky CI Report
 # Manual runs are dry runs (job summary only) unless dry_run is unchecked.
 
 on:
-  schedule:
-    - cron: '23 2 * * 1'
+  # Upstream-only maintenance. Avoid skipped runs on this fork.
   workflow_dispatch:
     inputs:
       dry_run:

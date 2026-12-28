@@ -1,4 +1,5 @@
 name: Publish @openmaic packages
+run-name: "Publish @openmaic packages · ${{ github.event_name }} · ${{ github.ref_name }}"
 
 # Publishes the @openmaic/* package family (dsl, geometry, generation, storage, renderer, editor, importer) to npm.
 #

@@ -1,4 +1,5 @@
 name: Docs Build
+run-name: "Docs Build · ${{ github.event.pull_request.number && format('PR #{0}', github.event.pull_request.number) || github.ref_name }}"
 
 on:
   push:
@@ -14,6 +15,7 @@ concurrency:
 
 jobs:
   build:
+    timeout-minutes: 45
     name: Build docs site
     runs-on: ubuntu-latest
     defaults:

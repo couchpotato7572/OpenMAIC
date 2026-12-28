@@ -1,4 +1,5 @@
 name: Publish OpenMAIC skill
+run-name: "Publish OpenMAIC skill · ${{ github.event.pull_request.number && format('PR #{0}', github.event.pull_request.number) || github.ref_name }}"
 
 # Required repository setup:
 # - Create a GitHub Environment named `clawhub-release`.

@@ -1,4 +1,5 @@
 name: Stuck PR Reminders
+run-name: "Stuck PR Reminders · ${{ github.event_name }} · ${{ github.ref_name }}"
 
 # Once a day, remind open non-draft pull requests that are stuck: merge
 # conflicts (GitHub starts no pull_request workflows), workflow runs waiting
@@ -15,8 +16,7 @@ name: Stuck PR Reminders
 # runs unless dry_run is unchecked.
 
 on:
-  schedule:
-    - cron: '17 1 * * *'
+  # Upstream-only maintenance. Avoid skipped runs on this fork.
   workflow_dispatch:
     inputs:
       dry_run:

@@ -1,8 +1,7 @@
 name: Issue Triage
+run-name: "Issue Triage · ${{ github.event_name }} · ${{ github.ref_name }} · ${{ inputs.issue }}"
 
 on:
-  issues:
-    types: [opened]
   workflow_dispatch:
     inputs:
       issue:

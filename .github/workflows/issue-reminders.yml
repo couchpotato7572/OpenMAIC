@@ -1,4 +1,5 @@
 name: Issue Lifecycle Reminders
+run-name: "Issue Lifecycle Reminders · ${{ github.event_name }} · ${{ github.ref_name }}"
 
 # Once a day, apply the issue lifecycle rules in MAINTAINING.md:
 # - remove `status:needs-info` when the issue author has replied;
@@ -16,8 +17,7 @@ name: Issue Lifecycle Reminders
 # Manual runs are dry runs unless dry_run is unchecked.
 
 on:
-  schedule:
-    - cron: '41 1 * * *'
+  # Upstream-only maintenance. Avoid skipped runs on this fork.
   workflow_dispatch:
     inputs:
       dry_run:
